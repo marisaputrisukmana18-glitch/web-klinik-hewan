@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik dan Dokter Hewan - Perawatan Terbaik untuk Anabul Anda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgb(184, 151, 111), rgb(164, 131, 91));
+            padding: 30px 20px;
+            text-align: center;
+            color: beige;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            font-style: italic;
+        }
+        
+        nav {
+            background-color: rgb(201, 179, 126);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav a {
+            margin: 0 20px;
+            color: beige;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background-color: rgb(184, 151, 111);
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(kucing.jpg) no-repeat center/cover;
+            height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h1 {
+            color: beige;
+            font-size: 3.5em;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+            animation: fadeIn 1.5s ease-in;
+            background: linear-gradient(45deg, beige, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #Layanan {
+            padding: 60px 20px;
+            background: linear-gradient(180deg, #fff, #f9f6f1);
+        }
+        
+        #Layanan h2 {
+            text-align: center;
+            color: rgb(184, 151, 111);
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        #Layanan h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgb(184, 151, 111), transparent);
+        }
+        
+        .services {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background: linear-gradient(135deg, rgb(201, 179, 126), rgb(191, 169, 116));
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(184, 151, 111, 0.3);
+            text-align: center;
+            border-radius: 15px;
+            color: beige;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(184, 151, 111, 0.5);
+        }
+        
+        .service h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid beige;
+            padding-bottom: 10px;
+        }
+        
+        .service p {
+            margin: 10px 0;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+        
+        .contact-section {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 40px;
+            background: linear-gradient(135deg, rgb(201, 179, 126), rgb(191, 169, 116));
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(184, 151, 111, 0.4);
+        }
+        
+        .contact-section h2 {
+            text-align: center;
+            color: beige;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: beige;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgb(184, 151, 111);
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: beige;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: rgb(164, 131, 91);
+            box-shadow: 0 0 10px rgba(184, 151, 111, 0.5);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, rgb(184, 151, 111), rgb(164, 131, 91));
+            color: beige;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(164, 131, 91, 0.5);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, rgb(184, 151, 111), rgb(164, 131, 91));
+            padding: 20px;
+            text-align: center;
+            color: beige;
+            margin-top: 40px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        footer p {
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        
+        #success-message {
+            display: none;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            header p {
+                font-size: 1em;
+            }
+            
+            .hero h1 {
+                font-size: 2.2em;
+                padding: 0 20px;
+            }
+            
+            nav a {
+                margin: 0 10px;
+                font-size: 1em;
+            }
+            
+            .service {
+                min-width: 100%;
+            }
+            
+            .contact-section {
+                margin: 40px 20px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>KLINIK DAN DOKTER HEWAN</h1>
+        <p>Perawatan Spesialis Untuk Anabul Anda</p>
+    </header>
+    
+    <nav>
+        <a href="#home">BERANDA</a>
+        <a href="#Layanan">LAYANAN</a>
+        <a href="#kontak">KONTAK</a>
+    </nav>
+    
+    <section id="home" class="hero">
+        <h1>Selamat Datang Di Klinik Hewan Kami</h1>
+    </section>
+    
+    <section id="Layanan">
+        <h2>Layanan Kami</h2>
+        <div class="services">
+            <div class="service">
+                <h3>Jasa Grooming</h3>
+                <p>Pijat Hewan • Membersihkan Kuku • Pembersihan Telinga</p>
+                <p>Memandikan Hewan • Styling • Tears Staining Removal • Pembersihan Gigi</p>
+            </div>
+            <div class="service">
+                <h3>Jasa Pemeriksaan Kesehatan</h3>
+                <p>Vaksinasi • Sterilisasi</p>
+                <p>Pengobatan • Konsultasi</p>
+            </div>
+            <div class="service">
+                <h3>Barang Yang Tersedia</h3>
+                <p>Makanan Hewan • Obat-Obatan • Vitamin & Suplemen</p>
+                <p>Peralatan Grooming • Kandang & Aksesoris • Mainan Hewan</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="kontak" class="contact-section">
+        <h2>Hubungi Kami</h2>
+        <div id="success-message">✓ Pesan Anda berhasil dikirim!</div>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="telepon">Nomor Telepon</label>
+                <input type="tel" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+                <label for="layanan">Layanan yang Diminati</label>
+                <select id="layanan" name="layanan" required>
+                    <option value="">-- Pilih Layanan --</option>
+                    <option value="grooming">Jasa Grooming</option>
+                    <option value="pemeriksaan">Jasa Pemeriksaan Kesehatan</option>
+                    <option value="barang">Pembelian Barang</option>
+                    <option value="konsultasi">Konsultasi</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pesan">Pesan</label>
+                <textarea id="pesan" name="pesan" placeholder="Tuliskan pesan atau pertanyaan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Kirim Pesan</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 PT. MIAW LUCU - Klinik dan Dokter Hewan Terpercaya</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Handle form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Tampilkan pesan sukses
+            const successMsg = document.getElementById('success-message');
+            successMsg.style.display = 'block';
+            
+            // Scroll ke pesan sukses
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Reset form
+            this.reset();
+            
+            // Sembunyikan pesan sukses setelah 4 detik
+            setTimeout(function() {
+                successMsg.style.display = 'none';
+            }, 4000);
+        });
+
+        // Validasi nomor telepon
+        document.getElementById('telepon').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+</html>
